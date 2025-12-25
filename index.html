@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор оптимальной площади квартиры</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-home"></i> Калькулятор оптимальной площади квартиры</h1>
+            <p class="subtitle">Расчёт на основе строительных норм (СП 54.13330.2016) и рекомендаций для комфортного проживания</p>
+        </header>
+
+        <div class="instructions">
+            <h2><i class="fas fa-info-circle"></i> Инструкция по использованию</h2>
+            <p>Заполните все параметры ниже. Калькулятор учтёт санитарные нормы (минимум 6 м² жилой площади на человека) и ваши пожелания к комфорту. Результат будет показан в виде детализированных рекомендаций.</p>
+        </div>
+
+        <div class="calculator">
+            <h2><i class="fas fa-calculator"></i> Параметры для расчёта</h2>
+            
+            <div class="input-group">
+                <label for="people">
+                    <i class="fas fa-users"></i> Количество жильцов:
+                    <span id="peopleValue">2</span>
+                </label>
+                <input type="range" id="people" min="1" max="6" value="2">
+                <div class="range-labels">
+                    <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="bedrooms"><i class="fas fa-bed"></i> Количество спален:</label>
+                <select id="bedrooms">
+                    <option value="0">Студия (0 спален)</option>
+                    <option value="1">1 спальня</option>
+                    <option value="2" selected>2 спальни</option>
+                    <option value="3">3 спальни</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label><i class="fas fa-star"></i> Уровень комфорта:</label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="comfort" value="min" checked>
+                        <span class="radio-custom"></span>
+                        Минимум (по норме)
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="comfort" value="comfort">
+                        <span class="radio-custom"></span>
+                        Комфорт
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="comfort" value="spacious">
+                        <span class="radio-custom"></span>
+                        Простор
+                    </label>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label class="checkbox-option">
+                    <input type="checkbox" id="hasStudy">
+                    <span class="checkmark"></span>
+                    <i class="fas fa-door-closed"></i> Дополнительно: гостевая комната или кабинет
+                </label>
+            </div>
+            <!-- После блока с checkbox hasStudy -->
+
+<div class="input-group">
+    <label for="climate"><i class="fas fa-sun"></i> Климатическая зона:</label>
+    <select id="climate">
+        <option value="moderate" selected>Умеренная (стандартная)</option>
+        <option value="northern">Северная</option>
+        <option value="southern">Южная</option>
+    </select>
+</div>
+
+<div class="input-group optional-group">
+    <h3><i class="fas fa-plus-circle"></i> Дополнительные опции</h3>
+    <div class="optional-grid">
+        <label class="checkbox-option optional">
+            <input type="checkbox" id="hasBalcony">
+            <span class="checkmark"></span>
+            <i class="fas fa-tree"></i> Балкон/лоджия
+        </label>
+        
+        <label class="checkbox-option optional">
+            <input type="checkbox" id="hasParking">
+            <span class="checkmark"></span>
+            <i class="fas fa-car"></i> Парковочное место
+        </label>
+        
+        <label class="checkbox-option optional">
+            <input type="checkbox" id="hasPets">
+            <span class="checkmark"></span>
+            <i class="fas fa-paw"></i> Домашние животные
+        </label>
+        
+        <label class="checkbox-option optional">
+            <input type="checkbox" id="hasGym">
+            <span class="checkmark"></span>
+            <i class="fas fa-dumbbell"></i> Спорт-зона
+        </label>
+    </div>
+</div>
+
+            <button id="calculateBtn">
+                <i class="fas fa-calculator"></i> Рассчитать оптимальную площадь
+            </button>
+        </div>
+
+        <div class="result" id="resultSection">
+            <h2><i class="fas fa-chart-pie"></i> Рекомендуемые параметры квартиры</h2>
+            
+            <div class="result-summary">
+                <div class="summary-card total">
+                    <h3>Общая площадь</h3>
+                    <p id="totalArea">—</p>
+                </div>
+                <div class="summary-card living">
+                    <h3>Жилая площадь</h3>
+                    <p id="livingArea">—</p>
+                </div>
+                <div class="summary-card auxiliary">
+                    <h3>Вспомогательная площадь</h3>
+                    <p id="auxiliaryArea">—</p>
+                </div>
+            </div>
+
+            <div class="result-details">
+                <h3><i class="fas fa-list-ul"></i> Детализация помещений</h3>
+                <ul id="breakdownList">
+                    <li>Заполните параметры и нажмите "Рассчитать"</li>
+                </ul>
+            </div>
+
+            <div class="result-note">
+                <p><i class="fas fa-lightbulb"></i> <strong>Примечание:</strong> Данные рассчитаны на основе СП 54.13330.2016 с учётом санитарных норм (6 м² жилой площади на человека) и поправочных коэффициентов комфортности. Результат является рекомендацией.</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>Разработано в рамках учебной практики • "Разработка программы расчёта оптимального размера жилого помещения" • 2025</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
